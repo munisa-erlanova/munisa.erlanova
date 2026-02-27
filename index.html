@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munisa Erlanova — Прайс</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EF;
+    --dark: #1A1714;
+    --accent: #C4A882;
+    --muted: #8C7B6B;
+    --light-line: #E8E2D9;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 60px 20px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 70px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--light-line);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .header-deco {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header-deco::after {
+    content: '✦';
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  /* Section title */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  /* Cards */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.3s; }
+  .card:nth-child(2) { animation-delay: 0.4s; background: var(--dark); color: var(--cream); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card:nth-child(3) { animation-delay: 0.5s; }
+
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .card:nth-child(2) .card-accent {
+    background: var(--cream);
+    opacity: 0.3;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .tier-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .card:nth-child(2) .tier-label {
+    color: var(--accent);
+  }
+
+  .tier-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+  }
+
+  .price-block {
+    text-align: right;
+  }
+
+  .price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .price-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .card:nth-child(2) .price-sub {
+    color: rgba(247,244,239,0.5);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--light-line);
+    margin-bottom: 28px;
+  }
+
+  .card:nth-child(2) .divider {
+    background: rgba(247,244,239,0.15);
+  }
+
+  .features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 30px;
+  }
+
+  .features li {
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  .features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .card:nth-child(2) .features li::before {
+    color: var(--accent);
+  }
+
+  .badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 5px 14px;
+    border: 1px solid var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-radius: 20px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--light-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeUp 0.8s 0.7s ease both;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  @media print {
+    body { padding: 20px; }
+    .card { break-inside: avoid; }
+    .card:nth-child(2) { background: #1A1714 !important; color: #F7F4EF !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .card:nth-child(2) * { color: #F7F4EF !important; }
+    .card:nth-child(2) .tier-label { color: #C4A882 !important; }
+    .card:nth-child(2) .features li::before { color: #C4A882 !important; }
+    .card:nth-child(2) .price-sub { color: rgba(247,244,239,0.6) !important; }
+    .card:nth-child(2) .divider { background: rgba(247,244,239,0.2) !important; }
+    @page { margin: 15mm; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 560px) {
+    .features { grid-template-columns: 1fr; }
+    .header { flex-direction: column; gap: 20px; }
+    .card-top { flex-direction: column; gap: 16px; }
+    .price-block { text-align: left; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div>
+      <div class="name">Munisa <em>Erlanova</em></div>
+      <div class="tagline">SMM · Design · Content</div>
+    </div>
+    <div class="header-deco"></div>
+  </header>
+
+  <div class="section-label">Услуги · Ведение Telegram-канала</div>
+
+  <div class="cards">
+
+    <!-- Базовый -->
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-top">
+        <div>
+          <div class="tier-label">Тариф 01</div>
+          <div class="tier-name">Базовый</div>
+        </div>
+        <div class="price-block">
+          <div class="price-main">17 000 ₽</div>
+          <div class="price-sub">~185 $</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <ul class="features">
+        <li>Визуальная концепция канала</li>
+        <li>Контент-план на месяц</li>
+        <li>8 постов в месяц (2 в неделю)</li>
+        <li>Баннеры к каждому посту</li>
+      </ul>
+    </div>
+
+    <!-- Стандартный -->
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-top">
+        <div>
+          <div class="tier-label">Тариф 02</div>
+          <div class="tier-name">Стандартный</div>
+        </div>
+        <div class="price-block">
+          <div class="price-main">30 000 ₽</div>
+          <div class="price-sub">~330 $</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <ul class="features">
+        <li>Визуальная концепция канала</li>
+        <li>Исследование и стратегия</li>
+        <li>Контент-план на месяц</li>
+        <li>16 постов в месяц (4 в неделю)</li>
+        <li>Баннеры к каждому посту</li>
+        <li>Сторис 2–3 раза в неделю</li>
+        <li>Прогрев: стратегия, сценарий, тексты, визуал, контроль</li>
+      </ul>
+      <div class="badge">Популярный выбор</div>
+    </div>
+
+    <!-- Премиум -->
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-top">
+        <div>
+          <div class="tier-label">Тариф 03</div>
+          <div class="tier-name">Премиум</div>
+        </div>
+        <div class="price-block">
+          <div class="price-main">50 000 ₽</div>
+          <div class="price-sub">~545 $</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <ul class="features">
+        <li>Визуальная концепция канала</li>
+        <li>Исследование и стратегия</li>
+        <li>Контент-план на месяц</li>
+        <li>20 постов в месяц (5 в неделю)</li>
+        <li>Баннеры к каждому посту</li>
+        <li>Сторис каждый день</li>
+        <li>Прогрев: стратегия, сценарий, тексты, визуал, контроль</li>
+        <li>Подбор рекламодателей + рекламные макеты</li>
+        <li>Создание логотипа / эмоджи / стикеров</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-note">
+      Стоимость указана за месяц работы.<br>
+      Оплата 100% предоплата. Договор обязателен.
+    </div>
+    <div class="footer-name">Munisa Erlanova</div>
+  </footer>
+
+</div>
+</body>
+</html>
